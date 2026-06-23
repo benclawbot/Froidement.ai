@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>froidement.ai - Réponds civilisé à tes collègues</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b5ead7'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Arial' font-size='26' font-weight='700'%3Ef%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800;900&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0a0a0a;
+      --paper: #fbf9f6;
+      --card: #fffdfa;
+      --mint: #b5ead7;
+      --lavender: #c7ceea;
+      --peach: #ffdac1;
+      --butter: #fff2b2;
+      --muted: #4a4a4a;
+      --soft: #9ca3af;
+      --border: 3px solid var(--ink);
+      --shadow: 7px 7px 0 var(--ink);
+      --small-shadow: 4px 4px 0 var(--ink);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      background: var(--paper);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "IBM Plex Sans", sans-serif;
+      text-rendering: geometricPrecision;
+    }
+
+    button,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      color: inherit;
+    }
+
+    .topbar {
+      height: 86px;
+      border-bottom: 2px solid var(--ink);
+      background: var(--paper);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .brand-name {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .version {
+      margin: 7px 0 0;
+      font-size: 13px;
+      line-height: 1;
+      letter-spacing: .18em;
+      color: var(--ink);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .neo-button {
+      min-height: 44px;
+      border: var(--border);
+      border-radius: 10px;
+      background: #fff;
+      box-shadow: var(--small-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 18px;
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    .neo-button:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .neo-button:focus-visible,
+    .mode-card:focus-visible,
+    .tone-button:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #3b82f6;
+      outline-offset: 3px;
+    }
+
+    .lang-button {
+      background: var(--butter);
+      padding: 0 17px;
+    }
+
+    .page {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 78px 32px 96px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 392px;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 36px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 36px;
+      padding: 0 20px;
+      border: var(--border);
+      border-radius: 999px;
+      background: var(--peach);
+      box-shadow: 3px 3px 0 var(--ink);
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+    }
+
+    .headline {
+      max-width: 690px;
+      margin: 28px 0 24px;
+      font-family: "Manrope", sans-serif;
+      font-size: 68px;
+      line-height: .98;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .subhead {
+      max-width: 710px;
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .hero-frame {
+      border: var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #f4fff4;
+      box-shadow: var(--shadow);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      margin-top: 22px;
+    }
+
+    .mode-card {
+      min-height: 116px;
+      width: 100%;
+      text-align: left;
+      border: var(--border);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: none;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    .mode-card.active {
+      background: var(--mint);
+      box-shadow: var(--shadow);
+      transform: translate(-4px, -4px);
+    }
+
+    .mode-card:hover {
+      box-shadow: var(--small-shadow);
+    }
+
+    .mode-card.active:hover {
+      box-shadow: var(--shadow);
+    }
+
+    .mode-title-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border: var(--border);
+      border-radius: 9px;
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+    }
+
+    .mode-card h3 {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 0;
+    }
+
+    .mode-card p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.45;
+    }
+
+    .tone-section {
+      margin-top: 44px;
+    }
+
+    .section-label {
+      margin: 0 0 18px;
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    .tones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .tone-button {
+      min-height: 40px;
+      border: var(--border);
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: var(--small-shadow);
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease, background .16s ease;
+    }
+
+    .tone-button.active {
+      background: var(--lavender);
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .tones.inverse {
+      gap: 16px;
+    }
+
+    .tones.inverse .tone-button {
+      min-height: 40px;
+      min-width: auto;
+      border-radius: 999px;
+      background: #fff;
+      color: var(--ink);
+      flex-direction: row;
+      gap: 0;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .tones.inverse .tone-button.active {
+      background: var(--lavender);
+    }
+
+    .tone-main {
+      display: block;
+      line-height: 1.1;
+    }
+
+    .tone-detail {
+      display: block;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 30px;
+      margin-top: 36px;
+    }
+
+    .panel {
+      min-height: 418px;
+      border: var(--border);
+      border-radius: 14px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 24px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 15px;
+      line-height: 1.3;
+      font-weight: 900;
+      letter-spacing: .34em;
+      text-transform: uppercase;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 260px;
+      resize: vertical;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: #fffdfa;
+      padding: 22px;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+      box-shadow: none;
+    }
+
+    textarea::placeholder {
+      color: #8d96a8;
+    }
+
+    .input-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 22px;
+    }
+
+    .count {
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .send-button {
+      min-width: 154px;
+      min-height: 52px;
+      border: var(--border);
+      border-radius: 9px;
+      background: var(--mint);
+      box-shadow: var(--small-shadow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 22px;
+      font-family: "Manrope", sans-serif;
+      font-size: 17px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+
+    .send-button:hover {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .copy-button {
+      min-height: 34px;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      background: var(--butter);
+      padding: 0 12px;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .copy-button.visible {
+      display: inline-flex;
+    }
+
+    .output {
+      flex: 1;
+      min-height: 296px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: pre-wrap;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .output.placeholder {
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+      font-size: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 20;
+      border: var(--border);
+      border-radius: 999px;
+      background: var(--butter);
+      box-shadow: var(--small-shadow);
+      padding: 12px 18px;
+      font-family: "Manrope", sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity .18s ease, transform .18s ease;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .history-popover {
+      position: fixed;
+      top: 92px;
+      right: 32px;
+      z-index: 15;
+      width: min(420px, calc(100vw - 32px));
+      max-height: 520px;
+      overflow: auto;
+      border: var(--border);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: none;
+    }
+
+    .history-popover.open {
+      display: block;
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .history-title {
+      margin: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .text-button {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      font-family: "Manrope", sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .history-empty {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .history-item {
+      border-top: 2px solid var(--ink);
+      padding: 14px 0;
+    }
+
+    .history-item:first-of-type {
+      border-top: 0;
+    }
+
+    .history-meta {
+      margin: 0 0 8px;
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .history-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .footer {
+      border-top: 2px solid var(--ink);
+      background: #fff;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      min-height: 70px;
+      margin: 0 auto;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .footer strong,
+    .footer a {
+      color: var(--ink);
+      font-family: "Manrope", sans-serif;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .32em;
+      text-transform: uppercase;
+    }
+
+    .footer a {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 2.4;
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .topbar {
+        height: 74px;
+      }
+
+      .topbar-inner {
+        padding: 16px;
+      }
+
+      .brand {
+        gap: 12px;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand-name {
+        font-size: 22px;
+      }
+
+      .version {
+        margin-top: 5px;
+        font-size: 11px;
+      }
+
+      .top-actions {
+        gap: 12px;
+      }
+
+      .history-label {
+        display: none;
+      }
+
+      .neo-button {
+        min-width: 44px;
+        min-height: 40px;
+        padding: 0 13px;
+      }
+
+      .page {
+        padding: 40px 16px 78px;
+      }
+
+      .hero {
+        display: block;
+        margin-bottom: 28px;
+      }
+
+      .hero-frame {
+        display: none;
+      }
+
+      .badge {
+        min-height: 32px;
+        padding: 0 18px;
+        font-size: 11px;
+      }
+
+      .headline {
+        margin: 28px 0 22px;
+        font-size: 38px;
+        line-height: 1.03;
+      }
+
+      .subhead {
+        font-size: 17px;
+        line-height: 1.6;
+      }
+
+      .mode-grid,
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .mode-grid {
+        gap: 20px;
+        margin-top: 28px;
+      }
+
+      .mode-card {
+        min-height: 116px;
+      }
+
+      .mode-card.active {
+        transform: translate(-4px, -4px);
+      }
+
+      .mode-card h3 {
+        font-size: 24px;
+      }
+
+      .mode-card p {
+        font-size: 15px;
+      }
+
+      .tone-section {
+        margin-top: 40px;
+      }
+
+      .tones {
+        gap: 12px;
+      }
+
+      .tone-button {
+        padding: 0 17px;
+      }
+
+      .workspace {
+        gap: 26px;
+        margin-top: 34px;
+      }
+
+      .panel {
+        min-height: 0;
+        padding: 22px;
+      }
+
+      .panel-title {
+        font-size: 14px;
+      }
+
+      textarea {
+        min-height: 200px;
+        padding: 18px;
+        font-size: 16px;
+      }
+
+      .send-button {
+        min-width: 138px;
+      }
+
+      .output {
+        min-height: 212px;
+        font-size: 16px;
+      }
+
+      .history-popover {
+        top: 82px;
+        right: 16px;
+      }
+
+      .footer-inner {
+        min-height: 114px;
+        padding: 24px 16px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .brand-name {
+        font-size: 20px;
+      }
+
+      .lang-button {
+        padding: 0 12px;
+      }
+
+      .input-footer {
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <img class="brand-logo" src="https://static.prod-images.emergentagent.com/jobs/632f072e-811d-4655-aea2-9c61868f04e5/images/3c61ab90b2c13eb30e0cc8d94145e8bdb1745c0db06f80179875259c6e9604c3.png" alt="froidement.ai">
+        <div>
+          <h1 class="brand-name">froidement.ai</h1>
+          <p class="version">V1.0</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="neo-button" id="historyButton" type="button" aria-expanded="false" aria-controls="historyPanel" title="Historique">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/><path d="M12 7v5l4 2"/></svg>
+          <span class="history-label">Historique</span>
+        </button>
+        <button class="neo-button lang-button" type="button" title="English">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+          EN
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <aside class="history-popover" id="historyPanel" aria-label="Historique">
+    <div class="history-head">
+      <h2 class="history-title">Historique</h2>
+      <button class="text-button" id="clearHistory" type="button">Vider</button>
+    </div>
+    <div id="historyList">
+      <p class="history-empty">Pas encore d'historique. Lance ta première transformation.</p>
+    </div>
+  </aside>
+
+  <main class="page">
+    <section class="hero" aria-labelledby="heroTitle">
+      <div>
+        <div class="badge">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M13 2 3 14h8l-1 8 10-12h-8l1-8Z"/></svg>
+          Nouveau · GPT-5.2
+        </div>
+        <h2 class="headline" id="heroTitle">Réponds à tes collègues comme un connard. Sans regret.</h2>
+        <p class="subhead">Transforme tes messages bruts en réponses civilisées. Ou repars d'une réponse trop polie pour retrouver ce qu'elle voulait vraiment dire.</p>
+      </div>
+      <div class="hero-frame" aria-hidden="true">
+        <img src="https://static.prod-images.emergentagent.com/jobs/632f072e-811d-4655-aea2-9c61868f04e5/images/a5ff80f8b392f8dc72407305956bbb117c18ed3de176d560930e6f2ecb8d270a.png" alt="">
+      </div>
+    </section>
+
+    <section class="mode-grid" aria-label="Sens de transformation">
+      <button class="mode-card active" type="button" data-mode="civilize" aria-pressed="true">
+        <div class="mode-title-row">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m14.5 4.5 5 5"/><path d="m3 21 7.5-7.5"/><path d="m14 6 4 4-8.5 8.5H5.5V14L14 6Z"/><path d="M5 3v4"/><path d="M3 5h4"/><path d="M19 17v4"/><path d="M17 19h4"/></svg>
+          </span>
+          <h3>Civiliser</h3>
+        </div>
+        <p>Message brut → version civilisée</p>
+      </button>
+
+      <button class="mode-card" type="button" data-mode="decode" aria-pressed="false">
+        <div class="mode-title-row">
+          <span class="icon-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4Z"/><path d="m8 10 3 3-3 3"/><path d="M12 16h4"/></svg>
+          </span>
+          <h3>Décoder</h3>
+        </div>
+        <p>Version civilisée → sens d'origine</p>
+      </button>
+    </section>
+
+    <section class="tone-section" aria-labelledby="toneTitle">
+      <h2 class="section-label" id="toneTitle">Choisis ton ton</h2>
+      <div class="tones" id="tones">
+        <button class="tone-button" type="button" data-tone="diplomatic" aria-pressed="false">Diplomatique</button>
+        <button class="tone-button active" type="button" data-tone="professional" aria-pressed="true">Professionnel</button>
+        <button class="tone-button" type="button" data-tone="assertive" aria-pressed="false">Assertif</button>
+        <button class="tone-button" type="button" data-tone="humor" aria-pressed="false">Humour subtil</button>
+        <button class="tone-button" type="button" data-tone="passive" aria-pressed="false">Passif-agressif élégant</button>
+      </div>
+    </section>
+
+    <section class="workspace" aria-label="Transformation">
+      <div class="panel">
+        <div class="panel-header">
+          <label class="panel-title" id="inputLabel" for="inputText">Ce que tu veux VRAIMENT dire</label>
+        </div>
+        <textarea id="inputText" aria-labelledby="inputLabel" placeholder="Ex : Marc, arrête de me CC sur tes mails inutiles, j'en peux plus..."></textarea>
+        <div class="input-footer">
+          <span class="count" id="charCount">0 caractères</span>
+          <button class="send-button" type="button" id="generateButton">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <span id="generateLabel">Civiliser</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <h2 class="panel-title" id="outputLabel">Version civilisée</h2>
+          <button class="copy-button" type="button" id="copyButton">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copier
+          </button>
+        </div>
+        <div class="output placeholder" id="outputText" aria-live="polite">Ta version civilisée apparaîtra ici. Respire un coup.</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>Fait avec ☕ et beaucoup de patience.</span>
+      <span><strong>froidement.ai © 2026</strong> · By <a href="https://leteletravailleur.fr">Le Télétravailleur</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">Copié !</div>
+
+  <script>
+    const state = {
+      mode: "civilize",
+      tone: "professional",
+      history: []
+    };
+
+    const labels = {
+      civilize: {
+        input: "Ce que tu veux VRAIMENT dire",
+        output: "Version civilisée",
+        placeholder: "Ex : Marc, arrête de me CC sur tes mails inutiles, j'en peux plus...",
+        empty: "Ta version civilisée apparaîtra ici. Respire un coup.",
+        action: "Civiliser"
+      },
+      decode: {
+        input: "La version civilisée à décrypter",
+        output: "Sens d'origine",
+        placeholder: "Ex : Bonjour, pourrais-tu éviter de me mettre en copie lorsque mon intervention n'est pas nécessaire ? Merci d'avance.",
+        empty: "Le sens d'origine apparaîtra ici. Respire quand même un coup.",
+        action: "Décoder"
+      }
+    };
+
+    const toneSets = {
+      civilize: [
+        { key: "diplomatic", label: "Diplomatique" },
+        { key: "professional", label: "Professionnel" },
+        { key: "assertive", label: "Assertif" },
+        { key: "humor", label: "Humour subtil" },
+        { key: "passive", label: "Passif-agressif élégant" }
+      ],
+      decode: [
+        { key: "brutal", label: "Brutal / Frontal" },
+        { key: "casual", label: "Familier / Désinvolte" },
+        { key: "hesitant", label: "Soumis / Hésitant" },
+        { key: "explicit", label: "Lourd / Explicite" },
+        { key: "aggressive", label: "Agressif direct" }
+      ]
+    };
+
+    const forwardToInverseTone = {
+      diplomatic: "brutal",
+      professional: "casual",
+      assertive: "hesitant",
+      humor: "explicit",
+      passive: "aggressive"
+    };
+
+    const inverseToForwardTone = {
+      brutal: "diplomatic",
+      casual: "professional",
+      hesitant: "assertive",
+      explicit: "humor",
+      aggressive: "passive"
+    };
+
+    const toneOpeners = {
+      diplomatic: "Je voulais te partager ce point avec bienveillance",
+      professional: "Pour faciliter le suivi",
+      assertive: "J'ai besoin que ce point soit ajusté clairement",
+      humor: "Pour éviter que ce fil ne devienne une série en douze saisons",
+      passive: "Sauf erreur de ma part"
+    };
+
+    const toneClosers = {
+      diplomatic: "Merci d'avance pour ton aide.",
+      professional: "Peux-tu ajuster cela pour la suite ? Merci.",
+      assertive: "Merci de faire le nécessaire afin que nous puissions avancer efficacement.",
+      humor: "Merci, nos boîtes mail te remercieront aussi.",
+      passive: "Je te laisse voir ce qui te semble le plus approprié."
+    };
+
+    const inputText = document.querySelector("#inputText");
+    const outputText = document.querySelector("#outputText");
+    const inputLabel = document.querySelector("#inputLabel");
+    const outputLabel = document.querySelector("#outputLabel");
+    const generateButton = document.querySelector("#generateButton");
+    const generateLabel = document.querySelector("#generateLabel");
+    const toneTitle = document.querySelector("#toneTitle");
+    const tonesContainer = document.querySelector("#tones");
+    const charCount = document.querySelector("#charCount");
+    const copyButton = document.querySelector("#copyButton");
+    const toast = document.querySelector("#toast");
+    const historyButton = document.querySelector("#historyButton");
+    const historyPanel = document.querySelector("#historyPanel");
+    const historyList = document.querySelector("#historyList");
+
+    function normalizeText(text) {
+      return String(text || "").replace(/\s+/g, " ").trim();
+    }
+
+    function softenCore(text) {
+      let core = normalizeText(text);
+      const replacements = [
+        [/\barr[êe]te de\b/gi, "il serait préférable d'éviter de"],
+        [/\bme CC\b/gi, "me mettre en copie"],
+        [/\bcc\b/gi, "mettre en copie"],
+        [/\bmails? inutiles?\b/gi, "messages qui ne nécessitent pas forcément mon intervention"],
+        [/\bj['’]en peux plus\b/gi, "cela devient difficile à suivre"],
+        [/\bc['’]est n'importe quoi\b/gi, "cela manque de clarté"],
+        [/\btu as oubli[ée]\b/gi, "il semble que ce point n'ait pas encore été traité"],
+        [/\br[ée]ponds\b/gi, "peux-tu revenir vers moi"],
+        [/\btu me fais perdre du temps\b/gi, "cela ralentit notre avancement"],
+        [/\bencore\b/gi, "à nouveau"]
+      ];
+
+      for (const [pattern, replacement] of replacements) {
+        core = core.replace(pattern, replacement);
+      }
+
+      core = core
+        .replace(/^[A-ZÀ-Ý][a-zà-ÿ]+,\s*/, "")
+        .replace(/[.?!]+$/g, "")
+        .trim();
+
+      if (!core) return "le message soit clarifié";
+      return core.charAt(0).toLowerCase() + core.slice(1);
+    }
+
+    function civilize(text, tone = "professional") {
+      const core = softenCore(text);
+      const opener = toneOpeners[tone] || toneOpeners.professional;
+      const closer = toneClosers[tone] || toneClosers.professional;
+
+      if (tone === "passive") {
+        return `Bonjour,\n\n${opener}, il serait probablement plus efficace de ${core}. ${closer}`;
+      }
+      if (tone === "humor") {
+        return `Bonjour,\n\n${opener}, pourrais-tu ${core} ? ${closer}`;
+      }
+      if (tone === "assertive") {
+        return `Bonjour,\n\n${opener} : ${core}. ${closer}`;
+      }
+      return `Bonjour,\n\n${opener}, ${core}. ${closer}`;
+    }
+
+    function decodeClues(text) {
+      const lower = text.toLowerCase();
+      const clues = [];
+
+      if (/copie|mettre en copie|intervention.*n.?est pas nécessaire|cc\b/i.test(text)) {
+        clues.push("arrête de me mettre en copie sur les mails où je ne sers à rien");
+      }
+      if (/relance|revenir vers moi|retour attendu|document attendu/i.test(text)) {
+        clues.push("tu n'as toujours pas répondu et j'attends que ça avance");
+      }
+      if (/sauf erreur de ma part|il me semble|pour rappel/i.test(text)) {
+        clues.push("je pense que tu as tort, mais je le dis poliment");
+      }
+      if (/ajuster|faire le nécessaire|clarifi|fluidifier|faciliter le suivi/i.test(text)) {
+        clues.push("change ça, parce que la situation actuelle complique le travail");
+      }
+      if (/merci d'avance|je te laisse voir|à ta convenance/i.test(text)) {
+        clues.push("j'attends que ce soit fait");
+      }
+      if (/prioritaire|urgent|rapidement|dès que possible/i.test(text)) {
+        clues.push("dépêche-toi");
+      }
+      if (!clues.length) {
+        const stripped = lower
+          .replace(/\bbonjour\b,?/g, "")
+          .replace(/\bcordialement\b\.?/g, "")
+          .replace(/\bmerci\b(?: d'avance)?\.?/g, "")
+          .replace(/\bje me permets de\b/g, "")
+          .replace(/\bpourrais-tu\b/g, "fais")
+          .replace(/\bil serait préférable de\b/g, "")
+          .replace(/\s+/g, " ")
+          .trim();
+        clues.push(stripped || "le message cache probablement une demande plus directe");
+      }
+      return [...new Set(clues)];
+    }
+
+    function decodeOriginalMeaning(text, tone = "professional") {
+      const clues = decodeClues(normalizeText(text));
+      const main = clues.join(". Et aussi : ");
+
+      if (tone === "brutal") return `En clair, sans filtre : ${main}.`;
+      if (tone === "casual") return `En gros : ${main}.`;
+      if (tone === "hesitant") return `Lecture possible, en version hésitante : peut-être que ${main}.`;
+      if (tone === "explicit") return `Sous-texte explicite : ${main}.`;
+      if (tone === "aggressive") return `Version conflit ouvert : ${main}.`;
+      if (tone === "diplomatic") return `En clair, avec prudence : ${main}.`;
+      if (tone === "humor") return `En clair, sans le papier cadeau corporate : ${main}.`;
+      if (tone === "passive") return `Traduction probable : ${main}. Bien sûr, tout cela est dit avec une élégance parfaitement mesurée.`;
+      return `En clair : ${main}.`;
+    }
+
+    function renderToneButtons() {
+      const tones = toneSets[state.mode];
+      tonesContainer.classList.toggle("inverse", state.mode === "decode");
+      toneTitle.textContent = state.mode === "decode" ? "Choisis l'inverse" : "Choisis ton ton";
+
+      tonesContainer.innerHTML = tones
+        .map((tone) => {
+          const active = tone.key === state.tone;
+          return `
+            <button class="tone-button${active ? " active" : ""}" type="button" data-tone="${tone.key}" aria-pressed="${active}" title="${escapeHtml(tone.label)}">
+              <span class="tone-main">${escapeHtml(tone.label)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      tonesContainer.querySelectorAll(".tone-button").forEach((button) => {
+        button.addEventListener("click", () => setTone(button.dataset.tone));
+      });
+    }
+
+    function setMode(mode) {
+      const previousMode = state.mode;
+      state.mode = mode;
+      if (previousMode !== mode) {
+        state.tone = mode === "decode"
+          ? forwardToInverseTone[state.tone] || "casual"
+          : inverseToForwardTone[state.tone] || "professional";
+      }
+      document.querySelectorAll(".mode-card").forEach((button) => {
+        const active = button.dataset.mode === mode;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      renderToneButtons();
+
+      const copy = labels[mode];
+      inputLabel.textContent = copy.input;
+      outputLabel.textContent = copy.output;
+      inputText.placeholder = copy.placeholder;
+      generateLabel.textContent = copy.action;
+      outputText.textContent = copy.empty;
+      outputText.classList.add("placeholder");
+      copyButton.classList.remove("visible");
+    }
+
+    function setTone(tone) {
+      state.tone = tone;
+      tonesContainer.querySelectorAll(".tone-button").forEach((button) => {
+        const active = button.dataset.tone === tone;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function updateCount() {
+      const length = inputText.value.length;
+      charCount.textContent = `${length} caractère${length > 1 ? "s" : ""}`;
+    }
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("visible");
+      window.setTimeout(() => toast.classList.remove("visible"), 1500);
+    }
+
+    function renderHistory() {
+      if (!state.history.length) {
+        historyList.innerHTML = `<p class="history-empty">Pas encore d'historique. Lance ta première transformation.</p>`;
+        return;
+      }
+
+      historyList.innerHTML = state.history
+        .map((item) => `
+          <article class="history-item">
+            <p class="history-meta">${item.mode} · ${item.tone}</p>
+            <p class="history-text">${escapeHtml(item.output.slice(0, 180))}${item.output.length > 180 ? "..." : ""}</p>
+          </article>
+        `)
+        .join("");
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function getApiEndpoint() {
+      const params = new URLSearchParams(window.location.search);
+      const apiFromUrl = params.get("api");
+      if (apiFromUrl) {
+        window.localStorage.setItem("FROIDEMENT_API_ENDPOINT", apiFromUrl);
+      }
+      return window.FROIDEMENT_API_ENDPOINT
+        || window.localStorage.getItem("FROIDEMENT_API_ENDPOINT")
+        || "/api/transform";
+    }
+
+    async function requestTransform(input) {
+      const activeTone = tonesContainer.querySelector(".tone-button.active");
+      const response = await fetch(getApiEndpoint(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: state.mode,
+          tone: state.tone,
+          toneLabel: activeTone ? activeTone.innerText.trim() : state.tone,
+          text: input
+        })
+      });
+
+      let data = {};
+      try {
+        data = await response.json();
+      } catch {
+        data = {};
+      }
+
+      if (!response.ok) {
+        throw new Error(data.error || `Erreur API ${response.status}`);
+      }
+
+      return data.text || "";
+    }
+
+    async function generate() {
+      const input = normalizeText(inputText.value);
+      if (!input) {
+        showToast("Tape ton message d'abord.");
+        inputText.focus();
+        return;
+      }
+
+      const actionText = labels[state.mode].action;
+      generateButton.disabled = true;
+      generateLabel.textContent = "Minimax réfléchit...";
+      copyButton.classList.remove("visible");
+
+      try {
+        const result = await requestTransform(input);
+        outputText.textContent = result;
+        outputText.classList.remove("placeholder");
+        copyButton.classList.add("visible");
+        state.history.unshift({
+          mode: state.mode === "civilize" ? "Civiliser" : "Décoder",
+          tone: document.querySelector(`.tone-button[data-tone="${state.tone}"]`).textContent,
+          output: result
+        });
+        state.history = state.history.slice(0, 8);
+        renderHistory();
+      } catch (error) {
+        outputText.textContent = `Impossible d'appeler Minimax M2.5 : ${error.message}`;
+        outputText.classList.remove("placeholder");
+      } finally {
+        generateButton.disabled = false;
+        generateLabel.textContent = actionText;
+      }
+    }
+
+    document.querySelectorAll(".mode-card").forEach((button) => {
+      button.addEventListener("click", () => setMode(button.dataset.mode));
+    });
+
+    inputText.addEventListener("input", updateCount);
+    generateButton.addEventListener("click", generate);
+
+    copyButton.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(outputText.textContent);
+        showToast("Copié !");
+      } catch {
+        showToast("Copie impossible ici.");
+      }
+    });
+
+    historyButton.addEventListener("click", () => {
+      const open = !historyPanel.classList.contains("open");
+      historyPanel.classList.toggle("open", open);
+      historyButton.setAttribute("aria-expanded", String(open));
+    });
+
+    document.querySelector("#clearHistory").addEventListener("click", () => {
+      state.history = [];
+      renderHistory();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        historyPanel.classList.remove("open");
+        historyButton.setAttribute("aria-expanded", "false");
+      }
+      if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+        generate();
+      }
+    });
+
+    renderToneButtons();
+    updateCount();
+    renderHistory();
+  </script>
+</body>
+</html>

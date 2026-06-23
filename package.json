@@ -1,0 +1,10 @@
+{
+  "name": "froidement-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "dev": "node froidement-server.mjs",
+    "check": "node --check api/transform.js && node --check api/health.js && node --check froidement-server.mjs"
+  }
+}
