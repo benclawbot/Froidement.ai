@@ -10,7 +10,9 @@ const requiredSnippets = [
   "setLanguage",
   "Reply to your colleagues like an asshole. Without regrets.",
   "Brutal / Blunt",
-  "Familiar / Casual"
+  "Familiar / Casual",
+  "Making shit up",
+  "Invention de  mots magiques"
 ];
 
 const missing = requiredSnippets.filter((snippet) => !html.includes(snippet));
