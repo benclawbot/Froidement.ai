@@ -1,40 +1,63 @@
 # froidement.ai
 
-Interface inspirée de cordialement.ai, renommée `froidement.ai`, avec deux sens de transformation :
+`froidement.ai` is a two-way workplace-message transformer inspired by cordialement.ai. It can turn a raw, unfiltered message into something professionally sendable, or do the opposite: start from a polished corporate reply and recover the likely original meaning underneath.
 
-- message brut vers version civilisée ;
-- version civilisée vers sens d'origine.
+Live app: [https://froidement-ai.vercel.app](https://froidement-ai.vercel.app)
 
-Le site utilise un proxy Node local pour appeler MiniMax sans exposer la clé API dans le navigateur.
+Static GitHub Pages version: [https://benclawbot.github.io/Froidement.ai/](https://benclawbot.github.io/Froidement.ai/)
 
-## Lancer en local
+![froidement.ai while decoding a polite workplace message](assets/froidement-in-use.png)
 
-Créez un fichier `.env.local` à côté de `froidement-server.mjs` :
+## What it does
+
+The app has two modes. `Civiliser` takes a blunt message and rewrites it as a colleague-safe response. `Décoder` takes a final, polite message and translates it back into the more direct intent behind it.
+
+The tone selector changes depending on the mode. In normal mode, it offers workplace tones like `Diplomatique`, `Professionnel`, and `Assertif`. In inverse mode, it switches to inverse tones like `Brutal / Frontal`, `Familier / Désinvolte`, `Soumis / Hésitant`, `Lourd / Explicite`, and `Agressif direct`.
+
+Dynamic responses are generated through a server-side MiniMax M2.5 proxy so the API key is never exposed in browser JavaScript.
+
+## How to use it
+
+Open the Vercel app, choose either `Civiliser` or `Décoder`, pick a tone, paste your message into the left panel, then click the action button. The result appears in the right panel and can be copied with the `Copier` button.
+
+For the public Vercel deployment to generate real LLM responses, the Vercel project must have `MINIMAX_API_KEY` configured in its environment variables. Without that key, the UI still loads, but the transform API cannot call MiniMax.
+
+## Run locally
+
+Create a `.env.local` file next to `froidement-server.mjs`:
 
 ```env
 MINIMAX_API_KEY=your_key_here
 MINIMAX_MODEL=MiniMax-M2.5
 ```
 
-Puis lancez :
+Then start the local server:
 
 ```bash
-node froidement-server.mjs
+npm run dev
 ```
 
-La page locale sera disponible sur `http://127.0.0.1:8026/`.
-
-## GitHub Pages
-
-GitHub Pages publie l'interface statique. La clé MiniMax ne doit pas être placée dans le code public. Pour une version publique pleinement fonctionnelle avec MiniMax, il faut déployer `froidement-server.mjs` sur un hébergeur serveur ou serverless, puis configurer la page avec l'URL de ce proxy.
+The app will be available at `http://127.0.0.1:8026/`.
 
 ## Vercel
 
-Ce repo contient aussi une fonction serverless Vercel dans `api/transform.js`. Dans Vercel, ajoutez au minimum :
+The Vercel serverless function lives in `api/transform.js`. Add these environment variables to the `froidement-ai` Vercel project:
 
 ```env
 MINIMAX_API_KEY=your_key_here
 MINIMAX_MODEL=MiniMax-M2.5
 ```
 
-Puis déployez le dossier racine du repo. La page appellera `/api/transform` automatiquement.
+Then redeploy the project. The frontend automatically calls `/api/transform`.
+
+You can verify the deployed environment with:
+
+```text
+https://froidement-ai.vercel.app/api/health
+```
+
+When configured correctly, the response should include `"keyPresent": true`.
+
+## Project structure
+
+`index.html` is the public app entry point. `froidement-ai.html` is the same standalone page kept under the original artifact name. `api/transform.js` is the Vercel function that calls MiniMax. `froidement-server.mjs` is the local development server with the same proxy behavior.
