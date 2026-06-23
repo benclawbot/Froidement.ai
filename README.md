@@ -18,7 +18,9 @@ Dynamic responses are generated through a server-side MiniMax M2.5 proxy so the 
 
 ## How to use it
 
-Open the Vercel app, choose either `Civiliser` or `Décoder`, pick a tone, paste your message into the left panel, then click the action button. The result appears in the right panel and can be copied with the `Copier` button.
+Open the Vercel app, choose either `Civiliser` or `Décoder`, pick a tone, paste your message into the left panel, then click the action button. The result appears in the right panel and can be copied with the `Copier` button or run again with `Régénérer`.
+
+Use the `EN` / `FR` button in the top-right corner to switch the whole interface between French and English. The active language is also sent to the MiniMax proxy so generated answers stay consistent with the interface.
 
 For the public Vercel deployment to generate real LLM responses, the Vercel project must have `MINIMAX_API_KEY` configured in its environment variables. Without that key, the UI still loads, but the transform API cannot call MiniMax.
 

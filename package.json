@@ -5,6 +5,6 @@
   "type": "commonjs",
   "scripts": {
     "dev": "node froidement-server.mjs",
-    "check": "node --check api/transform.js && node --check api/health.js && node --check froidement-server.mjs"
+    "check": "node --check api/transform.js && node --check api/health.js && node --check froidement-server.mjs && node scripts/verify-static.mjs"
   }
 }

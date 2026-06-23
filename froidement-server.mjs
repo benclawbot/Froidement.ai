@@ -74,14 +74,27 @@ function stripReasoning(text) {
     .trim();
 }
 
-function buildPrompt({ mode, toneLabel, text }) {
+function getLanguageInstruction(language) {
+  return language === "en"
+    ? "Reply in English. Return only the transformed text, with no preamble, no markdown, and no explanation."
+    : "Reponds en francais. Donne uniquement le texte transforme, sans preambule, sans markdown, sans explication.";
+}
+
+function getSystemPrompt(language) {
+  return language === "en"
+    ? "You are froidement.ai: a workplace-message assistant that transforms messages in both directions. Follow the request strictly and return only the final text."
+    : "Tu es froidement.ai: un assistant francais qui transforme des messages de travail dans les deux sens. Tu respectes strictement la demande et tu ne renvoies que le texte final.";
+}
+
+function buildPrompt({ mode, toneLabel, text, language }) {
   const safeText = String(text || "").slice(0, 8000);
+  const languageInstruction = getLanguageInstruction(language);
 
   if (mode === "decode") {
     return [
       "Tache: partir d'un texte final civilise et retrouver le sens d'origine.",
       `Ton inverse demande: ${toneLabel || "direct"}.`,
-      "Reponds en francais. Donne uniquement le texte transforme, sans preambule, sans markdown, sans explication.",
+      languageInstruction,
       "La sortie doit etre courte, claire, directe, et conserver le sens probable sans inventer de contexte.",
       "",
       "Texte final a decoder:",
@@ -92,7 +105,7 @@ function buildPrompt({ mode, toneLabel, text }) {
   return [
     "Tache: transformer un message brut en reponse civilisee utilisable au travail.",
     `Ton demande: ${toneLabel || "professionnel"}.`,
-    "Reponds en francais. Donne uniquement le message final, sans preambule, sans markdown, sans explication.",
+    languageInstruction,
     "La sortie doit garder l'intention du message source, mais la rendre envoyable a un collegue.",
     "",
     "Message brut:",
@@ -117,7 +130,7 @@ async function callMiniMax(payload) {
       messages: [
         {
           role: "system",
-          content: "Tu es froidement.ai: un assistant francais qui transforme des messages de travail dans les deux sens. Tu respectes strictement la demande et tu ne renvoies que le texte final."
+          content: getSystemPrompt(payload.language)
         },
         {
           role: "user",
