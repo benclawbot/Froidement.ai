@@ -1,5 +1,8 @@
 # froidement.ai
 
+![Froidement.ai · Project House](assets/project-house-hero.svg)
+
+
 `froidement.ai` is a two-way workplace-message transformer inspired by cordialement.ai. It can turn a raw, unfiltered message into something professionally sendable, or do the opposite: start from a polished corporate reply and recover the likely original meaning underneath.
 
 Live app: [https://froidement-ai.vercel.app](https://froidement-ai.vercel.app)
